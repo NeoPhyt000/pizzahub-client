@@ -1,5 +1,10 @@
+import { Bowlby_One, Figtree, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
+
+const bowlby = Bowlby_One({ subsets: ["latin"], weight: "400", variable: "--font-bowlby" });
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
+const spaceMono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-space-mono" });
 
 export const metadata = {
   title: "PizzaHub — Hot & Fresh Pizza Delivered",
@@ -8,11 +13,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${bowlby.variable} ${figtree.variable} ${spaceMono.variable} font-sans antialiased`}>
         {children}
-        <Toaster richColors position="top-right"/>
-        </body>
+        <Toaster richColors position="top-right" />
+      </body>
     </html>
   );
 }
