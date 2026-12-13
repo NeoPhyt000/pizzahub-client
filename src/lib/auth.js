@@ -9,6 +9,9 @@ if (process.env.NODE_ENV !== "production") globalForMongo._pizzaMongoClient = cl
 
 const db = client.db(process.env.DB_NAME || undefined);
 
+// Used by the onboarding route to update a user directly
+export const usersCollection = db.collection("users");
+
 // Only these roles can be chosen on the public sign up form. "admin" is never allowed here.
 const SELF_SERVICE_ROLES = ["vendor", "customer"];
 
@@ -21,7 +24,8 @@ export const auth = betterAuth({
   user: {
     modelName: "users", // matches the "users" collection used by the Express server
     additionalFields: {
-      role: { type: "string", required: false, defaultValue: "customer", input: true },
+      role: { type: "string", required: false, input: true },
+      roleSelected: { type: "boolean", required: false, defaultValue: false, input: false },
       businessName: { type: "string", required: false, input: true },
       isBlocked: { type: "boolean", required: false, defaultValue: false, input: false },
       subscriptionPlan: { type: "string", required: false, defaultValue: "free", input: false },
@@ -45,23 +49,27 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        // Runs on every new account (email or Google)
-        before: async (user) => ({
-          data: {
-            ...user,
-            role: SELF_SERVICE_ROLES.includes(user.role) ? user.role : "customer",
-            isBlocked: false,
-            subscriptionPlan: "free",
-          },
-        }),
-      },
+        
+          before: async (user) => {
+          const chosen = SELF_SERVICE_ROLES.includes(user.role);
+          return {
+            data: {
+              ...user,
+              role: chosen ? user.role : "customer",
+              roleSelected: chosen,
+              isBlocked: false,
+              subscriptionPlan: "free",
+            },
+          };
+        },
       update: {
         // Profile updates can never touch role, blocked state or subscription
         before: async (data) => {
-          const { role, isBlocked, subscriptionPlan, subscriptionExpiresAt, ...safe } = data;
+        const { role, roleSelected, isBlocked, subscriptionPlan, subscriptionExpiresAt, ...safe } = data;
           return { data: safe };
         },
       },
     },
   },
+ },
 });
