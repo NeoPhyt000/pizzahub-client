@@ -55,12 +55,12 @@
 :root {
   --radius: 0.75rem;
 
-  --ink: #2a1812; /* charred crust: text, borders, hard shadows */
-  --sauce: #d6301f; /* tomato sauce red */
-  --crust: #f2a03d; /* baked crust orange */
-  --basil: #2f6b3f; /* basil green: success, vegetarian */
+  --ink: #2a1812; 
+  --sauce: #d6301f; 
+  --crust: #f2a03d; 
+  --basil: #2f6b3f; 
 
-  --background: #fdf0d5; /* buttery paper */
+  --background: #fdf0d5; 
   --foreground: #2a1812;
   --card: #fff8e6;
   --card-foreground: #2a1812;
@@ -144,7 +144,7 @@
 
 /* ---------- reusable PizzaHub utilities ---------- */
 
-/* One heading style for every section title (spec: consistent headings) */
+
 @utility section-title {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4.2vw, 3rem);
