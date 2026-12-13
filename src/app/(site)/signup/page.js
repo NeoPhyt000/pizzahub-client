@@ -15,6 +15,8 @@ import { signUp } from "@/lib/auth-client";
 import { clearToken } from "@/lib/api";
 import { dashboardPath } from "@/lib/roles";
 import { passwordRules, validateSignUp } from "@/lib/validators";
+import PageLoader from "@/components/shared/PageLoader";
+import { useRedirectIfSignedIn } from "@/lib/useRedirectIfSignedIn";
 import { cn } from "@/lib/utils";
 
 const ROLES = [
@@ -33,6 +35,7 @@ const poster = {
 
 export default function SignUpPage() {
   const router = useRouter();
+  const checking = useRedirectIfSignedIn();
   const fileRef = useRef(null);
   const [form, setForm] = useState({ name: "", email: "", password: "", role: "customer", businessName: "" });
   const [errors, setErrors] = useState({});
@@ -106,7 +109,8 @@ export default function SignUpPage() {
       setLoading(false);
     }
   }
-
+  
+    if (checking) return <PageLoader label="Checking your session..." />;
   return (
     <AuthShell title="Create your account" subtitle="It takes about a minute." poster={poster}>
       <form onSubmit={handleSubmit} className="space-y-5" noValidate>

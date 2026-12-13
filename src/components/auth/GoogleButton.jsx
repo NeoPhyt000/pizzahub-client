@@ -8,14 +8,15 @@ import { GoogleIcon } from "@/components/shared/icons";
 import { signIn } from "@/lib/auth-client";
 import { clearToken } from "@/lib/api";
 
-export default function GoogleButton({ label = "Continue with Google" }) {
+export default function GoogleButton({ label = "Continue with Google", next }) {
   const [loading, setLoading] = useState(false);
 
   async function handleClick() {
     setLoading(true);
     clearToken();
-    // After Google finishes, /auth/redirect sends the user to their own dashboard
-    const { error } = await signIn.social({ provider: "google", callbackURL: "/auth/redirect" });
+    // After Google finishes, /auth/redirect sends the user to the right page for their role
+    const callbackURL = `/auth/redirect${next ? `?next=${encodeURIComponent(next)}` : ""}`;
+    const { error } = await signIn.social({ provider: "google", callbackURL });
     if (error) {
       toast.error(error.message || "Google sign in failed. Please try again.");
       setLoading(false);
