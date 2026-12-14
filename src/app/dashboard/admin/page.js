@@ -1,12 +1,5 @@
-import RoleGuard from "@/components/auth/RoleGuard";
+import PageHeader from "@/components/dashboard/PageHeader";
 
-export default function AdminDashboardPlaceholder() {
-  return (
-    <RoleGuard allow={["admin"]}>
-      <div className="p-10">
-        <h1 className="section-title">Admin dashboard</h1>
-        <p className="mt-2 text-muted-foreground">Placeholder. The real dashboard arrives in commit 15.</p>
-      </div>
-    </RoleGuard>
-  );
+export default function AdminOverview() {
+  return <PageHeader title="Admin overview" description="Platform numbers arrive in the next commits." />;
 }

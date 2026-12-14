@@ -1,12 +1,5 @@
-import RoleGuard from "@/components/auth/RoleGuard";
+import PageHeader from "@/components/dashboard/PageHeader";
 
-export default function VendorDashboardPlaceholder() {
-  return (
-    <RoleGuard allow={["vendor"]}>
-      <div className="p-10">
-        <h1 className="section-title">Vendor dashboard</h1>
-        <p className="mt-2 text-muted-foreground">Placeholder. The real dashboard arrives in commit 15.</p>
-      </div>
-    </RoleGuard>
-  );
+export default function VendorOverview() {
+  return <PageHeader title="Vendor overview" description="Your numbers and charts arrive in the next commits." />;
 }

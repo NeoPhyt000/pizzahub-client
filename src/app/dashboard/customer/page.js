@@ -1,12 +1,5 @@
-import RoleGuard from "@/components/auth/RoleGuard";
+import PageHeader from "@/components/dashboard/PageHeader";
 
-export default function CustomerDashboardPlaceholder() {
-  return (
-    <RoleGuard allow={["customer"]}>
-      <div className="p-10">
-        <h1 className="section-title">Customer dashboard</h1>
-        <p className="mt-2 text-muted-foreground">Placeholder. The real dashboard arrives in commit 15.</p>
-      </div>
-    </RoleGuard>
-  );
+export default function CustomerOverview() {
+  return <PageHeader title="Customer overview" description="Your order numbers arrive in the next commits." />;
 }
