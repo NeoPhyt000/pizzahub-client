@@ -146,7 +146,7 @@
 
 
 @utility section-title {
-  font-family: var(--font-display);
+  font-family: var(--font-bowlby);
   font-size: clamp(2rem, 4.2vw, 3rem);
   line-height: 1.05;
   color: var(--foreground);
@@ -192,7 +192,7 @@
   border: 2px solid var(--ink);
   border-radius: 8px;
   box-shadow: 4px 4px 0 0 var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-space-mono);
 }
 
 /* Dashed "cut here" divider inside a ticket */
