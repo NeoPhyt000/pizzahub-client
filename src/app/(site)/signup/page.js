@@ -52,7 +52,7 @@ export default function SignUpPage() {
       toast.error("Please choose a PNG, JPG, WEBP or GIF image");
       return;
     }
-    if (picked.size > 5 * 1024 * 1024) {
+    if (picked.size > 4 * 1024 * 1024) {
       toast.error("Image must be 5MB or smaller");
       return;
     }

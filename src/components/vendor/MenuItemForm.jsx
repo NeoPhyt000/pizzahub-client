@@ -15,8 +15,8 @@ import { api } from "@/lib/api";
 import { CATEGORIES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
-const MAX_IMAGES = 5;
-const MAX_SIZE = 5 * 1024 * 1024;
+const MAX_IMAGES = 4;
+const MAX_SIZE = 4 * 1024 * 1024;
 
 const toForm = (item) => ({
   itemName: item?.itemName ?? "",
@@ -62,7 +62,7 @@ export default function MenuItemForm({ item, atLimit = false }) {
       if (!/^image\/(png|jpe?g|webp|gif)$/.test(file.type)) {
         toast.error(`${file.name} is not a PNG, JPG, WEBP or GIF image`);
       } else if (file.size > MAX_SIZE) {
-        toast.error(`${file.name} is larger than 5MB`);
+        toast.error(`${file.name} is larger than 4MB`);
       } else {
         valid.push({ id: `${file.name}-${Date.now()}-${Math.random()}`, url: URL.createObjectURL(file), file });
       }

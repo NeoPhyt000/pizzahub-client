@@ -2,27 +2,37 @@ import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { MongoClient } from "mongodb";
 
-// Reuse one connection during hot reload in development
+
 const globalForMongo = globalThis;
 const client = globalForMongo._pizzaMongoClient ?? new MongoClient(process.env.MONGODB_URI);
 if (process.env.NODE_ENV !== "production") globalForMongo._pizzaMongoClient = client;
 
 const db = client.db(process.env.DB_NAME || undefined);
 
-// Used by the onboarding route to update a user directly
+
 export const usersCollection = db.collection("users");
 
-// Only these roles can be chosen on the public sign up form. "admin" is never allowed here.
+
 const SELF_SERVICE_ROLES = ["vendor", "customer"];
+
+
+const clean = (url) => String(url || "").trim().replace(/\/$/, "");
+const siteUrl = clean(process.env.BETTER_AUTH_URL);
+const vercelOrigins = [process.env.VERCEL_PROJECT_PRODUCTION_URL, process.env.VERCEL_URL]
+  .filter(Boolean)
+  .map((host) => `https://${host}`);
+const extraOrigins = (process.env.TRUSTED_ORIGINS || "").split(",").map(clean).filter(Boolean);
+
+const trustedOrigins = [...new Set([siteUrl, ...vercelOrigins, ...extraOrigins, "http://localhost:3000"].filter(Boolean))];
 
 export const auth = betterAuth({
   database: mongodbAdapter(db),
-  baseURL: process.env.BETTER_AUTH_URL,
+  baseURL: siteUrl || undefined,
   secret: process.env.BETTER_AUTH_SECRET,
-  trustedOrigins: [process.env.BETTER_AUTH_URL].filter(Boolean),
+  trustedOrigins,
 
   user: {
-    modelName: "users", // matches the "users" collection used by the Express server
+    modelName: "users", 
     additionalFields: {
       role: { type: "string", required: false, input: true },
       roleSelected: { type: "boolean", required: false, defaultValue: false, input: false },
@@ -63,7 +73,7 @@ export const auth = betterAuth({
           };
         },
       update: {
-        // Profile updates can never touch role, blocked state or subscription
+        
         before: async (data) => {
         const { role, roleSelected, isBlocked, subscriptionPlan, subscriptionExpiresAt, ...safe } = data;
           return { data: safe };
