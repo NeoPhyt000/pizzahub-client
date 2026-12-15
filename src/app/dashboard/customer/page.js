@@ -1,5 +1,7 @@
-import PageHeader from "@/components/dashboard/PageHeader";
+import CustomerOverview from "@/components/customer/CustomerOverview";
 
-export default function CustomerOverview() {
-  return <PageHeader title="Customer overview" description="Your order numbers arrive in the next commits." />;
+export const metadata = { title: "Customer overview — PizzaHub" };
+
+export default function CustomerPage() {
+  return <CustomerOverview />;
 }

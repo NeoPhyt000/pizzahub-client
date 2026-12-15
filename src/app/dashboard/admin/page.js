@@ -1,5 +1,7 @@
-import PageHeader from "@/components/dashboard/PageHeader";
+import AdminOverview from "@/components/admin/AdminOverview";
 
-export default function AdminOverview() {
-  return <PageHeader title="Admin overview" description="Platform numbers arrive in the next commits." />;
+export const metadata = { title: "Admin overview — PizzaHub" };
+
+export default function AdminPage() {
+  return <AdminOverview />;
 }

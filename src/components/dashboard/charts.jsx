@@ -12,7 +12,7 @@ export const STATUS_COLORS = {
   inactive: "#8A7766",
 };
 
-const INK = "#2A1812";
+const INK = "var(--ink)";
 const tooltipStyle = {
   background: "var(--card)",
   border: "2px solid var(--ink)",
@@ -49,6 +49,29 @@ export function OrdersBarChart({ data = [], name = "Orders" }) {
   );
 }
 
+// data: [{ month: "2026-12", total: 9.99 }]. Months without payments are filled with zero.
+export function RevenueBarChart({ data = [] }) {
+  const totals = new Map(data.map((d) => [d.month, d.total]));
+  const now = new Date();
+  const rows = Array.from({ length: 6 }, (_, i) => {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 5 + i, 1));
+    return { label: d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }), total: totals.get(d.toISOString().slice(0, 7)) || 0 };
+  });
+  return (
+    <div className="h-64 text-muted-foreground">
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={rows} margin={{ top: 8, right: 8, left: -8, bottom: 0 }}>
+          <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="var(--border)" />
+          <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fill: "currentColor", fontSize: 12 }} />
+          <YAxis tickFormatter={(v) => `$${v}`} tickLine={false} axisLine={false} tick={{ fill: "currentColor", fontSize: 12 }} />
+          <Tooltip cursor={{ fill: "var(--accent)" }} contentStyle={tooltipStyle} formatter={(v) => `$${Number(v).toFixed(2)}`} />
+          <Bar dataKey="total" name="Revenue" fill="#2F6B3F" stroke={INK} strokeWidth={2} radius={[6, 6, 0, 0]} />
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
 export function StatusDonut({ counts = {}, emptyText = "Nothing here yet" }) {
   const entries = Object.entries(counts);
   const total = entries.reduce((sum, [, n]) => sum + n, 0);
@@ -59,7 +82,7 @@ export function StatusDonut({ counts = {}, emptyText = "Nothing here yet" }) {
   }
 
   return (
-    <div className="flex flex-col items-center gap-4 sm:flex-row">
+    <div className="flex flex-col items-center gap-4 sm:flex-row xl:flex-col 2xl:flex-row">
       <div className="h-56 w-56 shrink-0">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>

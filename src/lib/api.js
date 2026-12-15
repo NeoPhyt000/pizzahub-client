@@ -19,6 +19,10 @@ export function clearToken() {
 async function getToken() {
   if (cache.token && Date.now() < cache.expiresAt) return cache.token;
   const res = await fetch("/api/token", { cache: "no-store" });
+  if (res.status === 403) {
+    const { message } = await res.json().catch(() => ({}));
+    throw new ApiError(403, message || "Your account has been blocked", "ACCOUNT_BLOCKED");
+  }
   if (!res.ok) return null;
   const { token } = await res.json();
   cache = { token, expiresAt: Date.now() + 10 * 60 * 1000 };
