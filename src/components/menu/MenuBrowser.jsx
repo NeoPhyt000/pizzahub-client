@@ -59,8 +59,11 @@ export default function MenuBrowser() {
   /* ---------- search box (debounced) ---------- */
   const inputRef = useRef(null);
   const latest = useRef({});
-  latest.current = { q, setParams };
   const [search, setSearch] = useState(q);
+
+  useEffect(() => {
+    latest.current = { q, setParams };
+  }, [q, setParams]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -76,7 +79,13 @@ export default function MenuBrowser() {
 
   /* ---------- price range (applied on blur / Enter) ---------- */
   const [price, setPrice] = useState({ min: minPrice, max: maxPrice });
-  useEffect(() => setPrice({ min: minPrice, max: maxPrice }), [minPrice, maxPrice]);
+  const urlPrice = `${minPrice}|${maxPrice}`;
+  const [syncedPrice, setSyncedPrice] = useState(urlPrice);
+  if (syncedPrice !== urlPrice) {
+    // The URL changed (chip removed, back button), so the inputs follow it
+    setSyncedPrice(urlPrice);
+    setPrice({ min: minPrice, max: maxPrice });
+  }
 
   function commitPrice() {
     if (price.min === minPrice && price.max === maxPrice) return;

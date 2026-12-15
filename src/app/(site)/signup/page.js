@@ -53,7 +53,7 @@ export default function SignUpPage() {
       return;
     }
     if (picked.size > 4 * 1024 * 1024) {
-      toast.error("Image must be 5MB or smaller");
+      toast.error("Image must be 4MB or smaller");
       return;
     }
     setFile(picked);

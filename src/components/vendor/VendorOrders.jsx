@@ -131,8 +131,8 @@ export default function VendorOrders() {
                     </div>
                     <div className="min-w-0">
                       <p className="text-xs text-muted-foreground">Item</p>
-                      <p className="truncate font-bold">{order.item?.itemName || order.itemName}</p>
-                      <p className="text-sm">{formatPrice(order.item?.price ?? order.price)}</p>
+                      <p className="truncate font-bold">{order.itemName || order.item?.itemName}</p>
+                      <p className="text-sm">{formatPrice(order.price ?? order.item?.price)}</p>
                     </div>
                   </div>
 

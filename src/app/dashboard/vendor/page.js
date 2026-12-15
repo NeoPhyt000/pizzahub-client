@@ -1,7 +1,7 @@
-import PageHeader from "@/components/dashboard/PageHeader";
+import VendorOverview from "@/components/vendor/VendorOverview";
 
-export default function VendorOverview() {
-  return <PageHeader title="Vendor overview" description="Your numbers and charts arrive in the next commits." />;
+export const metadata = { title: "Vendor overview — PizzaHub" };
+
+export default function VendorOverviewPage() {
+  return <VendorOverview />;
 }
-
-export const instance = false;

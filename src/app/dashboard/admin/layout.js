@@ -1,7 +1,8 @@
 import RoleGuard from "@/components/auth/RoleGuard";
 import DashboardShell from "@/components/dashboard/DashboardShell";
 
-export const instance = false;
+export const instant = false;
+
 export default function AdminLayout({ children }) {
   return (
     <RoleGuard allow={["admin"]}>

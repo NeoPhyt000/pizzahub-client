@@ -1,6 +1,8 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
+import { APIError, createAuthMiddleware } from "better-auth/api";
 import { MongoClient } from "mongodb";
+import { passwordRules } from "@/lib/validators";
 
 
 const globalForMongo = globalThis;
@@ -14,6 +16,7 @@ export const usersCollection = db.collection("users");
 
 
 const SELF_SERVICE_ROLES = ["vendor", "customer"];
+const PROTECTED_FIELDS = ["role", "roleSelected", "isBlocked", "subscriptionPlan", "subscriptionExpiresAt"];
 
 
 const clean = (url) => String(url || "").trim().replace(/\/$/, "");
@@ -56,11 +59,23 @@ export const auth = betterAuth({
     },
   },
 
+  hooks: {
+    // The sign up form checks these rules too, but the API must not trust the form
+    before: createAuthMiddleware(async (ctx) => {
+      if (ctx.path !== "/sign-up/email") return;
+      const password = String(ctx.body?.password || "");
+      if (!passwordRules.every((rule) => rule.test(password))) {
+        throw new APIError("BAD_REQUEST", {
+          message: "Password must be 6+ characters with an uppercase and a lowercase letter",
+        });
+      }
+    }),
+  },
+
   databaseHooks: {
     user: {
       create: {
-        
-          before: async (user) => {
+        before: async (user) => {
           const chosen = SELF_SERVICE_ROLES.includes(user.role);
           return {
             data: {
@@ -72,14 +87,15 @@ export const auth = betterAuth({
             },
           };
         },
+      },
       update: {
-        
+        // Returned data is merged over the original, so leaving a field out does not remove it. Reject instead.
         before: async (data) => {
-        const { role, roleSelected, isBlocked, subscriptionPlan, subscriptionExpiresAt, ...safe } = data;
-          return { data: safe };
+          if (PROTECTED_FIELDS.some((field) => data[field] !== undefined)) {
+            throw new APIError("FORBIDDEN", { message: "You cannot change your role or subscription" });
+          }
         },
       },
     },
   },
- },
 });

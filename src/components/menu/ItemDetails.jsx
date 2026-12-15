@@ -64,8 +64,6 @@ export default function ItemDetails({ id }) {
 
   useEffect(() => {
     let cancelled = false;
-    setState({ status: "loading" });
-    setActive(0);
     api(`/api/menu/${id}`)
       .then((data) => !cancelled && setState({ status: "ready", item: data.item }))
       .catch((err) => {
@@ -93,7 +91,13 @@ export default function ItemDetails({ id }) {
     return (
       <Shell>
         <Notice Icon={AlertTriangle} title="Could not load this item" text={state.error}>
-          <Button onClick={() => setReloadKey((k) => k + 1)}>Try again</Button>
+          <Button
+            onClick={() => {
+              setState({ status: "loading" });
+              setReloadKey((k) => k + 1);
+            }}
+          >
+            Try again</Button>
           <LinkButton href="/menu" variant="outline">
             Back to the menu
           </LinkButton>

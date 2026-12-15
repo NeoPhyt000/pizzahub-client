@@ -208,7 +208,7 @@ export default function MenuItemForm({ item, atLimit = false }) {
           >
             <ImagePlus className="size-7" />
             {images.length ? "Add more photos" : "Choose photos"}
-            <span className="text-xs font-normal text-muted-foreground">PNG, JPG, WEBP or GIF, up to 5MB each</span>
+            <span className="text-xs font-normal text-muted-foreground">PNG, JPG, WEBP or GIF, up to 4MB each</span>
           </button>
           <input ref={fileRef} type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif" className="hidden" onChange={handleFiles} />
           {error("images")}
