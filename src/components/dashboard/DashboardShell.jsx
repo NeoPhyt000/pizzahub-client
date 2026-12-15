@@ -9,6 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import Logo from "@/components/shared/Logo";
+import ThemeToggle from "@/components/shared/ThemeToggle";
 import { DASHBOARD_NAV } from "@/components/dashboard/nav";
 import { signOut, useSession } from "@/lib/auth-client";
 import { clearToken } from "@/lib/api";
@@ -44,8 +45,10 @@ function SidebarContent({ role, onNavigate }) {
 
   return (
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
-      <div className="flex h-16 items-center border-b border-sidebar-border px-5">
+      <div className="flex h-16 items-center justify-between border-b border-sidebar-border px-5">
         <Logo onClick={onNavigate} />
+        {/* on mobile this corner holds the sheet close button, so the toggle sits in the top bar instead */}
+        <ThemeToggle className="hidden size-8 border-sidebar-border hover:bg-sidebar-accent lg:flex" />
       </div>
 
       <p className="px-5 pb-2 pt-5 text-sm font-bold text-sidebar-foreground/60">{ROLE_LABEL[role]} dashboard</p>
@@ -120,9 +123,12 @@ export default function DashboardShell({ role, children }) {
       {/* mobile top bar */}
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b-2 border-ink bg-background px-4 lg:hidden">
         <Logo />
-        <Button variant="outline" size="icon" onClick={() => setOpen(true)} aria-label="Open dashboard menu">
-          <Menu className="size-5" />
-        </Button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Button variant="outline" size="icon" onClick={() => setOpen(true)} aria-label="Open dashboard menu">
+            <Menu className="size-5" />
+          </Button>
+        </div>
       </header>
 
       <Sheet open={open} onOpenChange={setOpen}>

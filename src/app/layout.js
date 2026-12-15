@@ -1,5 +1,6 @@
 import { Bowlby_One, Figtree, Space_Mono } from "next/font/google";
 import "./globals.css";
+import ThemeProvider from "@/components/shared/ThemeProvider";
 import { Toaster } from "@/components/ui/sonner";
 
 const bowlby = Bowlby_One({ subsets: ["latin"], weight: "400", variable: "--font-bowlby" });
@@ -15,8 +16,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${bowlby.variable} ${figtree.variable} ${spaceMono.variable} font-sans antialiased`}>
-        {children}
-        <Toaster richColors position="top-right" />
+        <ThemeProvider>
+          {children}
+          <Toaster richColors position="top-right" />
+        </ThemeProvider>
       </body>
     </html>
   );

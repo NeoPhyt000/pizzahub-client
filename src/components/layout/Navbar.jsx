@@ -17,6 +17,7 @@ import {
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import Logo from "@/components/shared/Logo";
+import ThemeToggle from "@/components/shared/ThemeToggle";
 import LinkButton from "@/components/shared/LinkButton";
 import { signOut, useSession } from "@/lib/auth-client";
 import { clearToken } from "@/lib/api";
@@ -87,6 +88,7 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           {/* desktop auth area */}
           <div className="hidden items-center gap-2 md:flex">
             {isPending ? (
