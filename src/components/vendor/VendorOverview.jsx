@@ -55,7 +55,7 @@ export default function VendorOverview() {
         <StatCard
           label="Current plan"
           value={premium ? "Premium" : "Free"}
-          hint={premium ? (s.subscriptionExpiresAt ? `Renews ${fmtDate(s.subscriptionExpiresAt)}` : "Unlimited items") : `${used} of ${s?.freeLimit ?? 3} free slots used`}
+          hint={premium ? (s.subscriptionExpiresAt ? `${s.cancelAtPeriodEnd ? "Ends" : "Renews"} ${fmtDate(s.subscriptionExpiresAt)}` : "Unlimited items") : `${used} of ${s?.freeLimit ?? 3} free slots used`}
           Icon={Crown}
           loading={busy}
           tone="bg-secondary"
