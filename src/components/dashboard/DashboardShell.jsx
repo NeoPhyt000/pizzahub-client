@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { toast } from "sonner";
 import { ExternalLink, LogOut, Menu } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -22,7 +22,6 @@ const initials = (name = "") =>
 function SidebarContent({ role, onNavigate }) {
   const { data: session } = useSession();
   const pathname = usePathname();
-  const router = useRouter();
   const user = session?.user;
   const nav = DASHBOARD_NAV[role] || [];
 
@@ -38,9 +37,8 @@ function SidebarContent({ role, onNavigate }) {
       return;
     }
     clearToken();
-    toast.success("You are signed out");
-    router.replace("/");
-    router.refresh();
+    // Full page load: a client side redirect loses the race against RoleGuard, which sends signed out users to /signin
+    window.location.replace("/");
   }
 
   return (
